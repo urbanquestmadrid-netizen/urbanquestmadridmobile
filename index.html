@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Quest Madrid</title>
+  <meta name="description" content="Urban Quest Madrid: una aventura urbana única. Descifra pistas, recorre la ciudad y gana 500€ y experiencias VIP. ¿Te atreves a jugar?">
+  <link rel="icon" href="https://i.imgur.com/GjjPUfa.png">
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1, h2 {
+      font-family: 'Bangers', cursive;
+      font-size: 2.5em;
+      letter-spacing: 2px;
+      background: linear-gradient(to right, #d88a2a, #d46a90, #7a5dc7, #3b6eb0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6em;
+      color: #ddd;
+    }
+
+    .section {
+      padding: 70px 20px;
+    }
+
+    .section.dark {
+      background: #111;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://cdn.pixabay.com/photo/2020/04/06/18/48/madrid-5010803_1280.jpg') center/cover no-repeat;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    .logo {
+      max-width: 280px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0px 0px 15px rgba(255,105,180,0.6));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Botón */
+    .btn {
+      display: inline-block;
+      padding: 15px 40px;
+      border-radius: 40px;
+      background: linear-gradient(270deg, orange, pink, blue);
+      background-size: 600% 600%;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+      box-shadow: 0px 0px 20px rgba(255,255,255,0.4);
+      transition: transform 0.2s ease;
+      animation: gradientMove 6s ease infinite;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0px 0px 30px rgba(255,255,255,0.6);
+    }
+
+    /* Tarjetas */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 20px;
+      width: 280px;
+      text-align: center;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0px 0px 25px rgba(255,105,180,0.5);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Mapa */
+    .map {
+      max-width: 90%;
+      border-radius: 20px;
+      border: 3px solid #333;
+      margin-top: 20px;
+      box-shadow: 0px 0px 25px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .map:hover { transform: scale(1.02); }
+
+    /* Formulario */
+    input {
+      padding: 12px;
+      width: 80%;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 1em;
+    }
+
+    form { margin-top: 20px; }
+
+    form .btn { margin-top: 10px; }
+
+    /* Footer */
+    footer {
+      padding: 20px;
+      background: #000;
+      border-top: 1px solid #333;
+      font-size: 14px;
+      color: #777;
+    }
+
+    .social-links { margin: 15px 0; }
+
+    .social-links a img {
+      margin: 0 10px;
+      transition: filter 0.3s ease, transform 0.3s ease;
+      filter: drop-shadow(0px 0px 6px rgba(255,105,180,0.5));
+    }
+
+    .social-links a img:hover {
+      filter: drop-shadow(0px 0px 15px rgba(255,255,255,0.9));
+      transform: scale(1.15);
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px);}
+      50% { transform: translateY(-10px);}
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%;}
+      50% { background-position: 100% 50%;}
+      100% { background-position: 0% 50%;}
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      h1, h2 { font-size: 2em; }
+      p { font-size: 1em; line-height: 1.5em; }
+      .logo { max-width: 200px; }
+      .btn { padding: 12px 28px; font-size: 0.95em; }
+      .cards { flex-direction: column; gap: 20px; }
+      .card { width: 95%; max-width: 400px; margin: 0 auto; }
+      .map { width: 100%; max-width: 420px; }
+      input { width: 95%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="https://i.imgur.com/GjjPUfa.png" alt="Logo Urban Quest" class="logo">
+    <h1>Urban Quest Madrid</h1>
+    <p>Un tesoro duerme en Madrid… ¿serás tú quien lo encuentre?</p>
+    <a href="#registro" class="btn">Apúntate ahora</a>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="section dark">
+    <h2>Cómo funciona</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://i.imgur.com/CitCRoS.png" alt="Pista 1">
+        <h3>1</h3>
+        <p>Descifra las pistas que te llevarán por lugares icónicos de Madrid.</p>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/JKNR8zI.png" alt="Pista 2">
+        <h3>2</h3>
+        <p>Recorre las 8 ubicaciones misteriosas siguiendo las pistas.</p>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/i4Ruft5.png" alt="Pista 3">
+        <h3>3</h3>
+        <p>Encuentra las coordenadas finales y desentierra el tesoro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa -->
+  <section class="section">
+    <h2>Mapa de pistas</h2>
+    <p>8 pistas, 1 tesoro. ¿Podrás encontrarlas en los rincones más icónicos de Madrid?</p>
+    <img src="https://i.imgur.com/mQJKeDf.png" alt="Mapa Urban Quest" class="map" width="500">
+  </section>
+
+  <!-- Pistas inventadas -->
+  <section class="section dark">
+    <h2>Ejemplos de pistas</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://i.imgur.com/hSvvyqW.jpeg" alt="Pista ejemplo">
+        <p>“Entre los leones de piedra encontrarás la primera clave...”</p>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/2kLKhlP.jpeg" alt="Pista ejemplo">
+        <p>“Donde los pinceles cuentan historias, hallarás el siguiente rastro.”</p>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/xr7IeEM.jpeg" alt="Pista ejemplo">
+        <p>“Busca donde Madrid toca el cielo en cuatro torres.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premio -->
+  <section class="section">
+    <h2>El Premio</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://i.imgur.com/t9uLWy4.png" alt="Premio dinero">
+        <h3>500 € en efectivo</h3>
+        <p>Un cofre con 500 € para la persona ganadora.</p>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/cNMGK4n.png" alt="Premio VIP">
+        <h3>Experiencia VIP</h3>
+        <p>Cóctel exclusivo y cena en una terraza con vistas únicas de Madrid.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registro -->
+  <section id="registro" class="section dark">
+    <h2>Regístrate</h2>
+    <p>Forma parte de la aventura y asegura tu lugar en Urban Quest Madrid.</p>
+    <form onsubmit="return validarFormulario()">
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+      <input type="email" id="correo" placeholder="Tu correo" required>
+      <button class="btn" type="submit">¡Quiero participar!</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-links">
+      <a href="https://www.instagram.com/urbanquestmadrid/" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" width="40">
+      </a>
+      <a href="https://www.tiktok.com/@urbanquestmadrid" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/3046/3046120.png" alt="TikTok" width="40">
+      </a>
+    </div>
+    <p>© 2025 Urban Quest Madrid - La aventura comienza en la ciudad</p>
+  </footer>
+
+  <script>
+    // Cuenta atrás
+    const countdown = document.createElement("div");
+    countdown.style.marginTop = "20px";
+    countdown.style.fontSize = "1.3em";
+    countdown.style.fontWeight = "bold";
+    countdown.style.color = "orange";
+    document.querySelector(".hero").appendChild(countdown);
+
+    function updateCountdown() {
+      const target = new Date("2025-11-01T00:00:00").getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        countdown.innerHTML = "¡La búsqueda ha comenzado!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      countdown.innerHTML = `Comienza en: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+
+    // Validación simple
+    function validarFormulario() {
+      const nombre = document.getElementById("nombre").value.trim();
+      const correo = document.getElementById("correo").value.trim();
+      if (nombre.length < 2) {
+        alert("Por favor, introduce un nombre válido.");
+        return false;
+      }
+      if (!/\S+@\S+\.\S+/.test(correo)) {
+        alert("Introduce un correo válido.");
+        return false;
+      }
+      alert("¡Registro completado con éxito!");
+      return true;
+    }
+  </script>
+</body>
+</html>
